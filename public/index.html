@@ -30,14 +30,30 @@ input,select{width:min(320px,90vw);padding:13px;border-radius:12px;border:0;font
 #spin{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:90%;background:#000b;border-radius:16px;padding:12px;display:none;text-align:center}
 .shk{animation:shk .4s}@keyframes shk{20%{transform:translate(-14px,4px) rotate(-12deg)}50%{transform:translate(14px,-4px) rotate(12deg)}80%{transform:translate(-8px,0)}}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 18px;border-radius:20px;font-weight:700;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+
+/* visual polish */
+body{background:radial-gradient(ellipse at 50% -15%,#25476a 0%,#10243a 42%,#071321 100%);background-attachment:fixed}
+.s{padding:22px 16px}.logo{font-size:clamp(48px,10vw,68px);padding:4px 34px;box-shadow:0 12px 35px #0008,0 0 0 5px #ffffff12}
+.b{box-shadow:0 5px 0 #0004;transition:transform .15s,filter .15s}.b:active,.mini:active{transform:translateY(2px);filter:brightness(.9)}
+.item,.op,.pill{box-shadow:0 8px 24px #0003;border:1px solid #ffffff12}
+input,select{background:#f4f7fb;color:#172235;outline:3px solid #ffffff12}
+.card{box-shadow:0 5px 12px #0006;border-radius:11px}.card.pl{transform:translateY(-15px) scale(1.04);box-shadow:0 0 0 2px #ffde16,0 0 22px #ffde1688}
+#game{background:radial-gradient(ellipse at center,#174b40 0%,#0c302d 58%,#0a1e29 100%);width:100%;min-height:100vh}
+#hand{min-height:125px;align-items:flex-end;scrollbar-color:#ffde16 #142438}#hand .card{width:clamp(48px,9vw,68px);height:clamp(74px,14vw,104px);cursor:pointer}
+#opps .op{min-width:85px}#ctr .card{cursor:pointer}
+#arena{background:radial-gradient(ellipse at center,#76502e 0%,#2a1b12 58%,#0b0806 100%)}
+.tbl{box-shadow:0 20px 45px #0009,inset 0 0 25px #0007;width:min(62vw,560px);height:min(36vh,260px)}
+#spin{box-shadow:0 12px 35px #0008;border:1px solid #ffffff25}
+.ov .item p{line-height:1.5;margin:5px 0}.ov .item{width:min(520px,94vw)}
+@media(max-width:520px){#ctr{gap:9px;font-size:20px}.card{width:52px;height:80px}#opps{gap:4px}.op{font-size:11px;padding:5px}#acts{padding-bottom:5px}.tbl{width:75vw;height:28vh}}
 </style></head><body>
 
 <div id="auth" class="s on"><div class="logo">UNO</div>
 <input id="lu" placeholder="Username" maxlength="16" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password">
-<button class="b r" onclick="auth('login')">Login</button><button class="b bl" onclick="auth('register')">Daftar Akun Baru</button><p id="le" class="err"></p></div>
+<button class="b r" onclick="auth('login')">Logiin</button><button class="b bl" onclick="auth('register')">Daftar Akun Baru</button><p id="le" class="err"></p></div>
 
 <div id="menu" class="s"><div class="logo">UNO</div><div class="coin pill"></div><p id="who"></p>
-<button class="b r" onclick="show('mode')">▶ Main</button><button class="b g" onclick="show('store')">🛒 Store</button><button class="b bl" onclick="show('redeem')">🎁 Kode Redeem</button>
+<button class="b r" onclick="show('mode')">▶ Main</button><button class="b g" onclick="show('store')">🛒 Store</button><button class="b bl" onclick="show('redeem')">🎁 Kode Redeem</button><button class="b" style="background:#26364b;color:#fff" onclick="rules(true)">📖 Aturan UNO</button>
 <button class="b" style="background:#444;color:#fff" onclick="logout()">Keluar</button></div>
 
 <div id="store" class="s"><h2>🛒 Store</h2><div class="coin pill"></div>
@@ -63,7 +79,8 @@ input,select{width:min(320px,90vw);padding:13px;border-radius:12px;border:0;font
 <div id="pick" class="ov"><h2>Pilih warna</h2><div class="row"><div class="pk R" style="background:#ed1c24" onclick="pk('R')"></div><div class="pk" style="background:#ffde16" onclick="pk('Y')"></div><div class="pk" style="background:#50aa44" onclick="pk('G')"></div><div class="pk" style="background:#0956bf" onclick="pk('B')"></div></div></div>
 <div id="chl" class="ov"><h2>Lawan memainkan Wild +4!</h2><p>Tantang kalau kamu curiga dia masih punya warna yang cocok. Kalau tantangan salah, kamu ambil 6.</p><button class="b r" onclick="cy(1)">⚔ Tantang</button><button class="b" onclick="cy(0)">Ambil 4 kartu</button></div>
 <div id="pvo" class="ov"><div id="pv"></div><button class="b" onclick="this.parentNode.classList.remove('on')">Tutup</button></div>
-<div id="over" class="ov"></div><div id="toast"></div>
+<div id="over" class="ov"></div>
+<div id="rules" class="ov"><div class="item" style="max-width:520px;max-height:80vh;overflow:auto;text-align:left"><h2 style="text-align:center">📖 Aturan UNO Klasik</h2><p>• Setiap pemain mendapat 7 kartu. Cocokkan kartu berdasarkan warna, angka, atau simbol.</p><p>• Jika tidak punya kartu yang cocok, ambil 1 kartu. Jika kartu itu bisa dimainkan, kamu boleh memainkannya langsung atau memilih lewat.</p><p>• <b>Skip:</b> pemain berikutnya kehilangan giliran.</p><p>• <b>Reverse:</b> arah permainan berbalik. Dalam permainan 2 pemain, efeknya seperti Skip.</p><p>• <b>Draw Two (+2):</b> pemain berikutnya mengambil 2 kartu dan kehilangan giliran.</p><p>• <b>Wild:</b> pemain yang menggunakannya memilih warna berikutnya.</p><p>• <b>Wild Draw Four (+4):</b> pilih warna. Pemain berikutnya boleh menerima 4 kartu atau menantang. Tantangan berhasil jika pemain yang mengeluarkan +4 sebenarnya masih punya kartu dengan warna aktif.</p><p>• Tidak ada stacking: kartu +2 atau +4 tidak bisa dibalas dengan kartu +2 atau +4.</p><p>• Saat tersisa 1 kartu, tekan tombol <b>UNO!</b>. Jika ketahuan sebelum giliran berikutnya berjalan, pemain yang lupa mengambil 2 kartu.</p><p>• Pemain pertama yang menghabiskan kartu menjadi pemenang.</p><button class="b" onclick="rules(false)">Tutup</button></div></div><div id="toast"></div>
 
 <script>
 const $=s=>document.querySelector(s),BOT='Bot 🤖',C={R:'#ed1c24',Y:'#ffde16',G:'#50aa44',B:'#0956bf'};
@@ -74,8 +91,9 @@ function toast(t){const e=$('#toast');e.textContent=t;e.style.opacity=1;clearTim
 async function api(a,d={}){try{const r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,u:U,t:T,...d})});return await r.json()}catch(e){return{err:'Tidak bisa terhubung ke server (pastikan sudah di-deploy ke Netlify)'}}}
 function setMe(r){if(r&&r.me)ME=r.me;document.querySelectorAll('.coin').forEach(e=>e.textContent='🪙 '+ME.coins);$('#nPeek').textContent=ME.peek;$('#nDisc').textContent=ME.disc}
 /* ---------- akun & menu ---------- */
-async function auth(a){const r=await api(a,{u:$('#lu').value.trim(),p:$('#lp').value});if(r.err)return $('#le').textContent=r.err;U=r.me.name;T=r.t;try{localStorage.setItem('uno',JSON.stringify({U,T}))}catch(e){}setMe(r);enter()}
+async function auth(a){$('#le').textContent='';const name=$('#lu').value.trim(),pass=$('#lp').value;if(!name||!pass)return $('#le').textContent='Isi username dan password terlebih dahulu.';const r=await api(a,{u:name,p:pass});if(r.err)return $('#le').textContent=r.err;U=r.me.name;T=r.t;try{localStorage.setItem('uno',JSON.stringify({U,T}))}catch(e){}setMe(r);enter()}
 function enter(){$('#who').textContent='Halo, '+U;show('menu')}
+function rules(v){$('#rules').classList.toggle('on',!!v)}
 function logout(){try{localStorage.removeItem('uno')}catch(e){}U=T=null;show('auth')}
 async function buy(i){const r=await api('buy',{item:i});if(r.err)return toast(r.err);setMe(r);toast('Berhasil dibeli!')}
 async function redeem(){const r=await api('redeem',{code:$('#rc').value});if(r.err)return $('#rm').textContent=r.err;setMe(r);$('#rm').textContent='🎉 +100000 koin!'}
@@ -113,14 +131,14 @@ function drawTurn(){if(G.need||G.ch||G.drawn!=null)return false;G.last1=null;con
  if(h.length>n&&ok(h[h.length-1]))G.drawn=h.length-1;else adv(1);G.msg=p+' ambil kartu';return true}
 /* ---------- sinkron & aksi pemain ---------- */
 async function commit(){render();if(MP){ROOM.g=G;ROOM.v++;busy=1;const r=await api('rput',{code:ROOM.code,room:ROOM});busy=0;if(r.room&&r.room.v>ROOM.v){ROOM=r.room;G=ROOM.g;render()}}}
-const pl=i=>{if(cur()===U&&play(i))commit()},dw=()=>{if(cur()===U&&drawTurn())commit()};
+const pl=i=>{if(cur()!==U)return;if(play(i))commit();else toast('Kartu tidak cocok atau bukan giliranmu.')},dw=()=>{if(cur()===U){if(drawTurn())commit();else toast('Kamu belum bisa mengambil kartu.')}};
 const ps=()=>{if(cur()===U&&G.drawn!=null){G.drawn=null;adv(1);commit()}};
 const pk=c=>{if(cur()===U&&G.need){pickColor(c);commit()}},cy=y=>{if(cur()===U&&G.ch){chal(y);commit()}};
 const uno=()=>{if(G.last1===U){G.last1=null;G.msg='UNO!';commit()}};
 const ctc=()=>{const v=G.last1;if(v&&v!==U){give(v,2);G.last1=null;G.msg=v+' lupa UNO, denda +2!';commit()}};
-function peek(p){if(ME.peek<1)return toast('Item Intip habis. Beli di Store!');if(!confirm('Pakai 1 Intip untuk '+p+'?'))return;
+function peek(p){if(!G||G.phase!=='play')return;if(ME.peek<1)return toast('Item Intip habis. Beli di Store!');if(!confirm('Pakai 1 Intip untuk '+p+'?'))return;
  api('use',{item:'peek'}).then(r=>{if(r.err)return toast(r.err);setMe(r);$('#pv').innerHTML=`<h3>Kartu ${p}</h3><div class="row">${G.hands[p].map(c=>cd(c)).join('')}</div>`;$('#pvo').classList.add('on');render()})}
-function disc2(){if(cur()!==U||G.need||G.ch||G.drawn!=null)return toast('Hanya di giliranmu, sebelum main/ambil kartu');
+function disc2(){if(!G||G.phase!=='play'||cur()!==U||G.need||G.ch||G.drawn!=null)return toast('Hanya di giliranmu, sebelum main/ambil kartu');
  if(G.hands[U].length<3)return toast('Kartu harus lebih dari 2');if(ME.disc<1)return toast('Item habis. Beli di Store!');
  api('use',{item:'disc'}).then(r=>{if(r.err)return toast(r.err);setMe(r);const h=G.hands[U];h.sort((a,b)=>pts(b)-pts(a));const o=h.splice(0,2);G.disc.splice(G.disc.length-1,0,...o);G.msg=U+' membuang 2 kartu';commit()})}
 /* ---------- bot ---------- */
@@ -140,7 +158,7 @@ async function mpc(a){const r=await api(a,{code:$('#rcode').value.trim().toUpper
 function lobby(){$('#lc').textContent=ROOM.code;$('#lst').innerHTML=ROOM.players.map(p=>`<span class="pill">${p===ROOM.host?'👑 ':''}${p}</span>`).join('');const f=ROOM.players.length>=ROOM.max;
  $('#lw').textContent=f?'Semua pemain sudah masuk!':`Menunggu pemain… ${ROOM.players.length}/${ROOM.max}`;const s=$('#sb');s.style.display=ROOM.host===U?'':'none';s.disabled=!f}
 function start(){if(ROOM.players.length<ROOM.max)return;G=newG(ROOM.players);ROOM.status='play';anim=0;paid=0;kc=0;rwTxt='';show('game');commit()}
-function home(){MP=0;ROOM=null;G=null;clearTimeout(bt);$('#arena').classList.remove('on');show('menu')}
+async function home(){if(MP&&ROOM&&ROOM.status==='lobby')await api('rleave',{code:ROOM.code});MP=0;ROOM=null;G=null;clearTimeout(bt);$('#arena').classList.remove('on');$('#shp').classList.remove('on');show('menu')}
 setInterval(async()=>{if(!MP||!ROOM||busy)return;const r=await api('rget',{code:ROOM.code});if(!r.room||busy)return;const n=r.room;
  if(n.status==='lobby'){ROOM=n;lobby()}else if(ROOM.status==='lobby'){ROOM=n;G=n.g;anim=0;paid=0;kc=0;rwTxt='';show('game');render()}else if(n.v>ROOM.v){ROOM=n;G=n.g;render()}},1200);
 /* ---------- animasi masuk arena ---------- */
